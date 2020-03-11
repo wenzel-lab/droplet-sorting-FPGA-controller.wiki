@@ -18,6 +18,7 @@
 - Ignored compatibility warning
 - For me the installer froze during 'Generating installed device list'
     - Solved by installing `sudo apt install libncurses5`
+    - For reference: https://forums.xilinx.com/t5/Installation-and-Licensing/Vivado-2018-3-Final-Processing-hangs-at-Generating-installed/m-p/972114#M25861
 
 
 
