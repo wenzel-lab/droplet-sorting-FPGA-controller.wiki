@@ -193,3 +193,42 @@ implemented like this all over `pyrpl` and the original RedPitaya code. The
 addresses have to be the same for reading and writing to memory for a single
 register.
 
+## Memory access (client side)
+Accessing the addresses from the python module is easy compared to the PL.
+The memory access is handled in the `hardware_modules` subpackage of `pyrpl`.
+
+For each class that inherits from `HardwareModule`, the `addr_base` class
+attribute sets the base address of the module and individual registers can be
+mapped using the classes defined in the `attributes` module. In this case the
+`FloatRegister` class is used to map the 14 bit thresholds to the class
+attributes.
+
+```python
+from ..attributes import *
+from ..modules import HardwareModule
+from ..widgets.module_widgets.FadsWidget import FadsWidget
+
+
+class FADS(HardwareModule):
+    """
+    Implementing fluorescence activated droplet sorting
+    """
+    addr_base = 0x40600000
+    name = 'FADS'
+    _widget_class = FadsWidget
+
+    _gui_attributes = ["low_threshold",
+                       "high_threshold"]
+
+    _setup_attributes = _gui_attributes
+
+    _adc_bits = 14
+
+    low_threshold = FloatRegister(0x0, bits=_adc_bits, norm=2 ** 13 / 20,
+                                  doc="low threshold for sorting")
+    high_threshold = FloatRegister(0x4, bits=_adc_bits, norm=2 ** 13 / 20,
+                                   doc="low threshold for sorting")
+```
+
+More information about the `pyrpl` architecture can be found in the 
+GUI Architecture wiki. 
