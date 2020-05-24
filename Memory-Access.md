@@ -71,7 +71,7 @@ the following connections.
 
 ```verilog
 // Reset
-.adc_rstn_i     (   adc_rstn                    ),
+.adc_rstn_i      (  adc_rstn                   ),
 
 // System bus
 .sys_addr        (  sys_addr                   ),  // address
@@ -90,7 +90,106 @@ and `sys_cs`. `sys_rdata` gets special treatment. The connected part of the
 8 * 32 bit wide vector is the sixth 32 bit word. 
 
 ### Module level 
+To implement the system bus on the module level, the module needs to expose
+the system bus connections with the following set of inputs and outputs:
 
-Together with the `sys_wen`, `sys_ren`, `sys_rdata`, `sys_err`, `sys_ack` 
-and `sys_cs` wires, the 8 individual base addresses are selected.    
+```verilog
+// Reset
+input                 adc_rstn_i    ,  // ADC reset - active low
+
+// System bus
+input      [ 32-1: 0] sys_addr      ,  // bus address
+input      [ 32-1: 0] sys_wdata     ,  // bus write data
+input      [  4-1: 0] sys_sel       ,  // bus write byte select
+input                 sys_wen       ,  // bus write enable
+input                 sys_ren       ,  // bus read enable
+output reg [ 32-1: 0] sys_rdata     ,  // bus read data
+output reg            sys_err       ,  // bus error indicator
+output reg            sys_ack          // bus acknowledge signal
+```
+
+Additionally, a `sys_en` wire has to be set up as follows in the module:
+
+```verilog
+wire sys_en;
+assign sys_en = sys_wen | sys_ren;
+```
+
+#### Reading from the system bus
+To read values into registers from the system bus, the registers have to be
+defined in the module and need to be set to a default value upon the reset
+signal (in this case `adc_rstn_i`). The reset signal is active low, thus the
+`adc_rstn_i == 1'b0` comparison.
+
+```verilog
+// Registers for thresholds
+// need to be signed for proper comparison with negative voltages
+reg signed [DWT -1:0]droplet_threshold;
+reg signed [DWT -1:0]sorting_threshold;
+
+// Reading from system bus
+always @(posedge adc_clk_i)
+    // Necessary handling of reset signal
+    if (adc_rstn_i == 1'b0) begin
+        // resetting to default values
+        sorting_threshold   <= 14'b00000000001111;
+        high_threshold      <= 14'b00000011111111;
+    end else if (sys_wen) begin
+        if (sys_addr[19:0]==20'h00000)   sorting_threshold      <= sys_wdata[DWT-1:0];
+        if (sys_addr[19:0]==20'h00004)   high_threshold         <= sys_wdata[DWT-1:0];
+    end
+```
+
+##### Addressing
+The implementation uses a compound way to assign addresses. On the top module,
+the base address (the 12 most significant bits) is assigned to a module using 
+the `sys_wen`, `sys_ren`, `sys_rdata`, `sys_err`, `sys_ack` and `sys_cs` wires, 
+while on the module level, the remaining 20 bits of the address are handled.
+
+In the code example, two addresses are used: 0x40600000 and 0x40600004 for the
+two registers `sorting_threshold` and `high_threshold`. To use different
+addresses, the least significant 20 bits have to be changed but can only be
+multiples of 4 because of the 4 bit alignment.
+
+#### Writing to the system bus
+Writing values to memory works similar to reading from memory. First all
+registers that should be written to memory need to exist and they need to be 
+initialized somewhere in the module (done in the reading section for the
+thresholds). Upon the acive low reset signal `adc_rstn_i` the `sys_ack` has
+to be set to zero. In any case the `sys_err` has to be set to zero.
+
+```verilog
+// Registers for droplet counters;
+reg [MEM -1:0]droplets = 32'd0;
+
+// Writing to system bus
+always @(posedge adc_clk_i)
+    // Necessary handling of reset signal
+    if (adc_rstn_i == 1'b0) begin
+        sys_err <= 1'b0;
+        sys_ack <= 1'b0;
+    end else begin
+        sys_err <= 1'b0;
+        casez (sys_addr[19:0])
+        //   Address  |       handling bus signals        | creating 32 bit wide word containing the data
+            20'h00000: begin sys_ack <= sys_en;  sys_rdata <= {{32- DWT{1'b0}}, sorting_threshold}  ; end
+            20'h00004: begin sys_ack <= sys_en;  sys_rdata <= {{32- DWT{1'b0}}, high_threshold}     ; end
+            20'h00008: begin sys_ack <= sys_en;  sys_rdata <= {{32- MEM{1'b0}}, droplets}           ; end
+            default:   begin sys_ack <= sys_en;  sys_rdata <= 32'h0                                 ; end
+        endcase
+    end
+```
+
+Full 32 bit words are required for writing to memory. Therefore, registers that
+are not 32 bit wide like the 14 bit wide thresholds have to be padded with
+leading zeros. This is done by concatenating 32 - register width zeros with the
+register value (`{{32- DWT{1'b0}}, high_threshold}` `DWT` being 14).
+
+##### Addressing
+Addressing works the same way as reading from memory, but the structure to
+handle the different addresses is now a casez instead of multiple if 
+statements. I have not checked if this makes a big difference, however, it is
+implemented like this all over `pyrpl` and the original RedPitaya code. The
+addresses have to be the same for reading and writing to memory for a single
+register.
 
