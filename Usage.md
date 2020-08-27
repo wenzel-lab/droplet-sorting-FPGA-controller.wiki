@@ -55,16 +55,58 @@ CAUTION: Keep the [caveats](https://github.com/MakerTobey/Open_FPGA_control_for_
 ##### Logfile contents
 Currently, the logfile contains the following columns:
 1. Droplet ID (Basic autoincrementing counter of everything that reached `min_intensity_threshold`)
-1. Droplet Intensity maximum (Raw value from the ADC before conversion)
-1. Droplet Intensity maximum (Scaled to the HV +-20V range of the RedPitaya but *NOT* calibrated)
+1. Droplet intensity maximum (Raw value from the ADC before conversion)
+1. Droplet intensity maximum (Scaled to the HV +-20V range of the RedPitaya but *NOT* calibrated)
 1. Droplet width in FPGA clock cycles (125 MHz clock)
 1. Droplet width in milliseconds
+1. Encoded droplet classification
 ```
-       43580            -189    -0.461426               9115    0.072920
-       43581            -186    -0.454102              38719    0.309752
-       43582            -187    -0.456543               6801    0.054408
-       43583            -186    -0.454102              21628    0.173024
-       43584            -187    -0.456543              23211    0.185688
+         270             -54    -0.131836             190149    1.521192         17
+         271             -55    -0.134277             189880    1.519040         17
+         272             -50    -0.122070             189561    1.516488         17
+         273             -51    -0.124512             190321    1.522568          1
+         274             -56    -0.136719             190426    1.523408         17
+         275             -52    -0.126953             188813    1.510504         17
+         276             -55    -0.134277             190356    1.522848         17
+         277             -55    -0.134277             190898    1.527184         17
+         278             -52    -0.126953             192923    1.543384         17
+         279             -53    -0.129395             189686    1.517488         17
+         280             -53    -0.129395             190988    1.527904          1
+```
+
+##### Droplet Classification
+The classification is made up of a 8 bit wide word. Each bit represents a flag for a specific classification:
+
+| Bit   | Decimal    | Purpose                            |
+| ----- | ---------- | ---------------------------------- |
+| 7     | 128        | Positive Droplet                   |
+| 6     | 64         | Currently unused                   |
+| 5     | 32         | High Width                         |
+| 4     | 16         | Positive Width                     |
+| 3     | 8          | Low Width                          |
+| 2     | 4          | High Intensity                     |
+| 1     | 2          | Positive Intensity                 |
+| 0     | 1          | Low Intensity                      |
+
+The decimal values are summed up for set flags and the sum is displayed as the encoded classifcation.
+
+Example:
+```
+Classification: 146
+              Bits 76543210
+                   ||||||||     
+146 (in base 10) = 10010010 (in base 2 or binary)
+                   |  |  ∟ Positive Intensity
+                   |  ∟ Positive Width
+                   ∟ Positive Droplet
+
+Classification: 17
+              Bits 76543210
+                   ||||||||     
+17 (in base 10)  = 00010001 (in base 2 or binary)
+                      |   ∟ Low Intensity
+                      ∟ Positive Width
+                                     
 ```
 
 #### Running pyrpl
