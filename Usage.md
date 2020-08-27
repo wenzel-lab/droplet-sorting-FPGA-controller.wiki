@@ -82,6 +82,7 @@ Currently, the logfile contains the following columns:
 1. Droplet width in FPGA clock cycles (125 MHz clock)
 1. Droplet width in milliseconds
 1. Encoded droplet classification
+1. Time in µs after last pyrpl start or reset
 ```
          270             -54    -0.131836             190149    1.521192         17
          271             -55    -0.134277             189880    1.519040         17
