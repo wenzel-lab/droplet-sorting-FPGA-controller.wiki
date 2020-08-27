@@ -45,6 +45,10 @@ python scripts/run_pyrpl config=example_config hostname=<RedPitaya Hostname>
 ```
 and follow the instructions for a basic setup.
 
+CAUTION: DO NOT RUN THE LOGGER WHILE YOU START PYRPL!
+Pyrpl will overwrite the bitstream of the FPGA and if the logger is logging during this period, 
+the bitstream write will fail and the RedPitaya needs to be restarted.
+
 #### Droplet Sorting
 - Add the `asgs`, `scopes` and the `fadss` modules to the gui.
 - Set the following defaults
@@ -65,6 +69,10 @@ and replace the path with one of your liking.
 CAUTION: This will overwrite the file if it already exists.
 
 CAUTION: Keep the [caveats](https://github.com/MakerTobey/Open_FPGA_control_for_FADS/wiki/Logging-Caveats) in mind
+
+CAUTION: DO NOT RUN THE LOGGER WHILE YOU START PYRPL!
+Pyrpl will overwrite the bitstream of the FPGA and if the logger is logging during this period, 
+the bitstream write will fail and the RedPitaya needs to be restarted.
 
 ##### Logfile contents
 Currently, the logfile contains the following columns:
