@@ -11,7 +11,7 @@
 - Create a conda environment for pyrpl
 ```bash
 conda create -y -n pyrpl-env numpy scipy paramiko pandas nose pip pyqt qtpy pyqtgraph pyyaml
-activate pyrpl-env
+conda activate pyrpl-env
 ```
 - Clone the pyrpl repository at the branch and install pyrpl
 ```bash
@@ -39,9 +39,11 @@ cd /root/mybin/logger
 make
 ```
 #### Running pyrpl
-Run the `run_pyrpl.py` script on your computer (not the RedPitaya)
+Run pyrpl on your computer (not the RedPitaya). To do so, start a new terminal tab and activate the conda environment (make sure you are in the top pyrpl directory)
+
 ```bash
-python scripts/run_pyrpl config=example_config hostname=<RedPitaya Hostname>
+conda activate pyrpl-env
+python -m pyrpl example_filename
 ```
 and follow the instructions for a basic setup.
 
