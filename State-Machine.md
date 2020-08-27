@@ -27,7 +27,7 @@ diagram.
 ### State 3 - Droplet Evaluation
 - increments the respective counters for positive/negative, long/short and high/low intensity droplets
 - updates the output registers with `droplet_id`, `cur_droplet_intensity` and `cur_droplet_width`
-    - keep logging [caveats](Logging-Caveats.md) in mind!
+    - keep logging [caveats](https://github.com/MakerTobey/Open_FPGA_control_for_FADS/wiki/Logging-Caveats) in mind!
 - starts sorting delay
 
 ### State 4 - Sorting Delay

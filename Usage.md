@@ -50,7 +50,7 @@ and replace the path with one of your liking.
 
 CAUTION: This will overwrite the file if it already exists.
 
-CAUTION: Keep the [caveats](Logging-Caveats.md) in mind
+CAUTION: Keep the [caveats](https://github.com/MakerTobey/Open_FPGA_control_for_FADS/wiki/Logging-Caveats) in mind
 
 ##### Logfile contents
 Currently, the logfile contains the following columns:
