@@ -38,8 +38,22 @@ cd /root/mybin/logger
 
 make
 ```
+#### Running pyrpl
+Run the `run_pyrpl.py` script on your computer (not the RedPitaya)
+```bash
+python scripts/run_pyrpl config=example_config hostname=<RedPitaya Hostname>
+```
+and follow the instructions for a basic setup.
 
-This should even start the logger. For now this can be aborted using `Ctrl-C`
+#### Droplet Sorting
+- Add the `asgs`, `scopes` and the `fadss` modules to the gui.
+- Set the following defaults
+
+[[images/asgs.png]]
+[[images/scopes.png]]
+[[images/fadss.png]]
+
+- Connect the photodetector to IN1 and the high voltage amplifier to OUT1
 
 #### Starting logging to a file
 Run the following command
@@ -109,24 +123,12 @@ Classification: 17
                                      
 ```
 
-#### Running pyrpl
-Run the `run_pyrpl.py` script on your computer (not the RedPitaya)
-```bash
-python scripts/run_pyrpl config=example_config hostname=<RedPitaya Hostname>
-```
-and follow the instructions for a basic setup.
 
-#### Droplet Sorting
-- Add the `asgs`, `scopes` and the `fadss` modules to the gui.
-- Set the following defaults
-
-[[images/asgs.png]]
-[[images/scopes.png]]
-[[images/fadss.png]]
-
-- Connect the photodetector to IN1 and the high voltage amplifier to OUT1
-
-- Run the experiment
+### Run the experiment
+- Take care of potential impedance mismatches between Photodetector and the High-Z RedPitaya scope
 - Thresholds can be tweaked using the scope screen and when daisy-chaining a Oscilloscope
-    - Take care of potential impedance mismatches between Photodetector and the High-Z RedPitaya scope
-
+    - It is recommended to set the low and high thresholds to their maximum values (-2, 2 for intensity and 0 and 2^32 for width) first
+    - Afterwards the min thresholds can be tweaked
+    - Then the low and high thresholds
+    - Finally the sort delay and sort duration
+- The LEDs on the Red Pitaya encode the state of the state machine and thus, give an insight into what is happening 
