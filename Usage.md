@@ -139,4 +139,11 @@ Classification: 17
     - Afterwards the min thresholds can be tweaked
     - Then the low and high thresholds
     - Finally the sort delay and sort duration
-- The LEDs on the Red Pitaya encode the state of the state machine and thus, give an insight into what is happening 
+- The LEDs on the Red Pitaya encode the state of the state machine and thus, give an insight into what is happening
+
+- To Reset the FADS you can set the address 0x40600020 to 1 and afterwards back to 0 on the RedPitaya
+```bash
+monitor 0x40600020 0x1
+monitor 0x40600020 0x0
+```
+
