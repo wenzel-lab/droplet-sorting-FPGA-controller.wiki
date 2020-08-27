@@ -9,6 +9,8 @@ diagram.
 
 [[images/state_machine.png]]
 
+Note that the states also correspond to the equally numbered LED on the  RedPitaya, where the state can be notified visually in real-time.
+
 ### State 0 - Base State
 - On `fads_reset`
     - regardless of the current state, `fads_reset` will always land here.
