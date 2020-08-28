@@ -70,6 +70,13 @@ and replace the path with one of your liking. You need to be in the logger direc
 
 CAUTION: This will overwrite the file if it already exists.
 
+You can also use `tee` to simultaneously display the logger output while still writing the file:
+```bash
+./fads_logger | tee /PATH/TO/LOGFILE
+```
+
+CAUTION: This will overwrite the file if it already exists.
+
 CAUTION: Keep the [caveats](https://github.com/MakerTobey/Open_FPGA_control_for_FADS/wiki/Logging-Caveats) in mind
 
 CAUTION: DO NOT RUN THE LOGGER WHILE YOU START PYRPL!
