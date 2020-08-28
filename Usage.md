@@ -62,11 +62,11 @@ the bitstream write will fail and the RedPitaya needs to be restarted.
 - Connect the photodetector to IN1 and the high voltage amplifier to OUT1
 
 #### Starting logging to a file
-Run the following command
+Run the following command in a ssh connection to the RedPitaya.
 ```bash
-bash /root/mybin/logger/fads_logger > /PATH/TO/LOGFILE
+./fads_logger > /PATH/TO/LOGFILE
 ```
-and replace the path with one of your liking.
+and replace the path with one of your liking. You need to be in the logger directory (default `/root/mybin/logger`) for this to work.
 
 CAUTION: This will overwrite the file if it already exists.
 
