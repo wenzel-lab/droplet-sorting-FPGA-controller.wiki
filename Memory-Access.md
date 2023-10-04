@@ -14,7 +14,7 @@ stability risks.
 ### Register Map
 The RedPitaya developers created the following register map that is largely
 followed by `pyrpl`. The original RedPitaya map can be viewed here 
-(https://redpitaya.readthedocs.io/en/latest/developerGuide/fpga.html#register-map).  
+(https://redpitaya.readthedocs.io/en/latest/developerGuide/software/build/fpga/regset/2.00-18/list.html).  
 
 |       | Start      | End        | Module Name                      | Usage in `pyrpl`                   |
 | ----- | ---------- | ---------- | -------------------------------- | ---------------------------------- |

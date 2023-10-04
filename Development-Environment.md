@@ -1,5 +1,5 @@
 # Red Pitaya
-- Running STEMlab verision 0.98-696_stable (http://downloads.redpitaya.com/downloads/STEMlab-125-1x/STEMlab_125-xx_OS_0.98-696_stable.zip)
+- Running STEMlab verision 0.98-696_stable (https://downloads.redpitaya.com/downloads/STEMlab-125-1x/old/STEMlab_125-xx_OS_0.98-696_stable.img.zip)
 
 # Development Machine
 * OS: Pop!_OS 19.10 x86_64
