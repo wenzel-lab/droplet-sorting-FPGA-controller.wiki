@@ -29,7 +29,7 @@ FPGA {
 
 ## Communication between Remote PC and RedPitaya running `pyrpl`
 The server and the FPGA share access to a specific location in the memory of the RedPitaya.
-Those memory addresses are static and there is one part of memory that is used for the FADS functionality [see Memory Access for more information](Memory-Access.md).
+Those memory addresses are static and there is one part of memory that is used for the FADS functionality [see Memory Access for more information](https://github.com/wenzel-lab/droplet-sorting-FPGA-controller/wiki/Memory-Access).
 
 ### How to get information from the FPGA to the GUI and vice versa
 #### FPGA
