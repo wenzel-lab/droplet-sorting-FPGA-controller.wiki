@@ -79,7 +79,11 @@ stateDiagram-v2
 		Set_droplet_classification --> [*]
 	}
 
-	EvaluateDroplet --> SortingDelay
+	state if_state_sorting <<choice>>
+	EvaluateDroplet --> if_state_sorting
+	if_state_sorting --> Base : if not sorting_enabled
+	if_state_sorting --> SortingDelay : if sorting_enabled
+
 	state SortingDelay {
 		state if_state_4 <<choice>>
 		[*] --> Update_sort_delay_counter
