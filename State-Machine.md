@@ -43,7 +43,6 @@ called `fads` to turn on the signal generator for the duration.
 
 ## Updated state diagram
 ```mermaid
-%%{init: {'theme':'dark'}}%%
 stateDiagram-v2
 	[*] --> Base : reset
 	Base --> WaitForDroplet: droplet_acquisition_enable
