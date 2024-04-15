@@ -2,7 +2,7 @@
 
 ### Prerequisites
 - RedPitaya
-- Cloned pyrpl repository on the [open_fpga_fads](https://github.com/npeschke/pyrpl/tree/open_fpga_fads) branch
+- Cloned pyrpl repository on the [open_fpga_fads](https://github.com/wenzel-lab/pyrpl/tree/open_fpga_fads) branch
 - Oscilloscope (for an unbiased view of what the RedPitaya is seeing and doing)
 - Function generator (just for testing/evaluation purposes)
 
@@ -10,12 +10,12 @@
 #### Installing Pyrpl
 - Create a conda environment for pyrpl
 ```bash
-conda create -y -n pyrpl-env numpy scipy paramiko pandas nose pip pyqt qtpy pyqtgraph pyyaml
+conda create -y -n pyrpl-env python=3.7.* numpy scipy paramiko pandas nose pip pyqt qtpy pyqtgraph pyyaml quamash scp
 conda activate pyrpl-env
 ```
 - Clone the pyrpl repository at the branch and install pyrpl
 ```bash
-git clone https://github.com/npeschke/pyrpl@open_fpga_fads
+git clone https://github.com/wenzel-lab/pyrpl@open_fpga_fads
 cd pyrpl
 python setup.py develop
 ```
