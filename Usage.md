@@ -152,6 +152,7 @@ Classification: 17
 - The LEDs on the Red Pitaya encode the state of the state machine and thus, give an insight into what is happening
 
 - To Reset the FADS you can set the address 0x40600020 to 1 and afterwards back to 0 on the RedPitaya
+    - the `monitor` command needs to be run on the RedPitaya
 ```bash
 monitor 0x40600020 0x1
 monitor 0x40600020 0x0
