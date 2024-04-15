@@ -21,8 +21,8 @@ python setup.py develop
 ```
 
 #### RedPitaya 
-Follow the [pyrpl guide](https://pyrpl.readthedocs.io/en/latest/user_guide/installation/hardware_installation.html)
-for preparing the hardware.
+~Follow the [pyrpl guide](https://pyrpl.readthedocs.io/en/latest/user_guide/installation/hardware_installation.html)
+for preparing the hardware.~ Actually, don't use their hardware installation guide, their OS image is way too old.
 
 Afterwards copy the `pyrpl/fads_logger` directory to your RedPitaya
 ```bash
